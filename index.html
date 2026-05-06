@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pegasus</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:920px;margin:40px auto;padding:0 16px;background:#f7f7fb;color:#111}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    #chat{height:460px;overflow:auto;border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fafafa;margin:16px 0}
+    .msg{margin:10px 0;padding:10px 12px;border-radius:12px;max-width:82%;white-space:pre-wrap}
+    .user{background:#dbeafe;margin-left:auto}
+    .bot{background:#fff;border:1px solid #e5e7eb}
+    form{display:flex;gap:10px}
+    input{flex:1;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px}
+    button{padding:12px 16px;border:0;border-radius:10px;background:#0f1f3d;color:#fff;font-weight:700}
+    small{color:#64748b}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Pegasus</h1>
+    <p>Assistant IA belge basé sur Wikifin.be.</p>
+    <div id="chat"></div>
+    <form id="f">
+      <input id="q" placeholder="Pose ta question financière" autocomplete="off">
+      <button>Envoyer</button>
+    </form>
+    <small>Les réponses sont recherchées sur Wikifin.be.</small>
+  </div>
+<script>
+const chat=document.getElementById('chat');
+const add=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight};
+add('Bonjour, je suis Pegasus. Pose-moi une question sur l’épargne, l’assurance, le crédit ou la pension en Belgique.','bot');
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return;add(q,'user');document.getElementById('q').value='';const loading=document.createElement('div');loading.className='msg bot';loading.textContent='Recherche sur Wikifin...';chat.appendChild(loading);const r=await fetch('/.netlify/functions/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const j=await r.json();loading.remove();add(j.answer||'Désolé, aucune réponse trouvée.', 'bot');};
+</script>
+</body>
+</html>

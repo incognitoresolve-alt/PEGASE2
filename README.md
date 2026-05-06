@@ -1,0 +1,1 @@
+Pegasus — assistant IA basé sur Wikifin.be.
